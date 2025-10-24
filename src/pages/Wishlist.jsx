@@ -1,4 +1,4 @@
-// src/pages/Wishlist.jsx
+
 import React from 'react';
 import { useWishlist } from '../state/wishlist';
 

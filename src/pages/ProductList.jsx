@@ -1,59 +1,4 @@
-// src/pages/ProductList.jsx
-// import React, { useEffect, useMemo, useState } from 'react';
-// import { getProducts, getCategories } from '../services/api'; // or ../services/api
-// import ProductCard from '../products/ProductCard';
-// import SearchSort from '../products/SearchSort';
 
-// export default function ProductList() {
-//   const [products, setProducts] = useState([]);
-//   const [categories, setCategories] = useState([]);
-//   const [query, setQuery] = useState('');
-//   const [sortBy, setSortBy] = useState('');
-//   const [filterCategory, setFilterCategory] = useState('');
-
-//   useEffect(() => {
-//     getProducts().then(setProducts);
-//     getCategories().then(setCategories);
-//   }, []);
-
-//   const filtered = useMemo(() => {
-//     let list = [...products];
-//     if (query) {
-//       const q = query.toLowerCase();
-//       list = list.filter(p => p.title.toLowerCase().includes(q));
-//     }
-//     if (filterCategory) list = list.filter(p => String(p.categoryId) === String(filterCategory));
-//     if (sortBy === 'price-asc') list.sort((a,b)=>a.price-b.price);
-//     if (sortBy === 'price-desc') list.sort((a,b)=>b.price-a.price);
-//     if (sortBy === 'stock-desc') list.sort((a,b)=>b.stock-a.stock);
-//     return list;
-//   }, [products, query, sortBy, filterCategory]);
-  
-
-//   return (
-//     <div className="container">
-//       <h2 style={{ fontSize: '20px', marginBottom: '12px' }}>Products</h2>
-//       <SearchSort
-//         categories={categories}
-//         query={query}
-//         setQuery={setQuery}
-//         sortBy={sortBy}
-//         setSortBy={setSortBy}
-//         filterCategory={filterCategory}
-//         setFilterCategory={setFilterCategory}
-//       />
-
-//       <div className="grid cols-3" style={{ marginTop: 12 }}>
-//         {filtered.map(p => <ProductCard key={p.id} product={p} />)}
-//       </div>
-//     </div>
-//   );
-// }
-
-
-
-
-// src/pages/ProductList.jsx
 import React, { useEffect, useMemo, useState } from "react";
 import { getProducts, getCategories } from "../services/api";
 import ProductCard from "../products/ProductCard";
@@ -70,13 +15,13 @@ export default function ProductList() {
     JSON.parse(localStorage.getItem("wishlist")) || []
   );
 
-  // Fetch products and categories
+  
   useEffect(() => {
     getProducts().then(setProducts);
     getCategories().then(setCategories);
   }, []);
 
-  // Filter + Sort Logic
+  
   const filtered = useMemo(() => {
     let list = [...products];
     if (query) {
@@ -93,7 +38,6 @@ export default function ProductList() {
     return list;
   }, [products, query, sortBy, filterCategory]);
 
-  // ✅ Add to Wishlist function
   const addToWishlist = (product) => {
     const alreadyAdded = wishlist.some((item) => item.id === product.id);
     if (alreadyAdded) {
@@ -124,21 +68,6 @@ export default function ProductList() {
         {filtered.map((p) => (
           <div key={p.id} className="product-card">
             <ProductCard product={p} />
-            {/* <button
-              className="btn secondary"
-              onClick={() => addToWishlist(p)}
-              style={{
-                marginTop: "8px",
-                backgroundColor: "#ff4081",
-                color: "white",
-                border: "none",
-                padding: "8px 12px",
-                borderRadius: "8px",
-                cursor: "pointer",
-              }}
-            >
-              ❤️ Add to Wishlist
-            </button> */}
           </div>
         ))}
       </div>

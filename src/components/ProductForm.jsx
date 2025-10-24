@@ -1,8 +1,8 @@
-// ProductForm.jsx
+
 import React from "react";
 
 export default function ProductForm({ newProduct, setNewProduct, saveProduct, editProductId }) {
-  // Handle input change safely
+ 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setNewProduct(prev => ({ ...prev, [name]: value }));

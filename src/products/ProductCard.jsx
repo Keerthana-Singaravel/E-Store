@@ -1,4 +1,4 @@
-// src/products/ProductCard.jsx
+
 import React from 'react';
 import { useCart } from '../state/cart';
 import { useWishlist } from "../state/wishlist";
@@ -15,7 +15,6 @@ export default function ProductCard({ product }) {
       alert("Please log in to add items to your wishlist.");
       return;
     }
-    // Check if already in wishlist
     const alreadyAdded = wishlist.find(p => p.id === product.id);
     if (alreadyAdded) {
       removeFromWishlist(product.id);

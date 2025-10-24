@@ -1,8 +1,8 @@
-// src/pages/Checkout.jsx
+
 import React, { useEffect, useState } from 'react';
 import { useCart } from '../state/cart';
 import { useAuth } from '../auth/AuthContext';
-import { addOrder } from '../services/api'; // adapt path if needed
+import { addOrder } from '../services/api'; 
 import.meta.env.VITE_API_BASE;
 import { useNavigate } from 'react-router-dom';
 
@@ -48,7 +48,7 @@ export default function Checkout(){
             <div>
               <p>No saved addresses.</p>
               <button
-                onClick={() => navigate('/dashboard')} // or '/my-account' if that's your route
+                onClick={() => navigate('/dashboard')} 
                 style={{
                   padding: '8px 16px',
                   borderRadius: '6px',

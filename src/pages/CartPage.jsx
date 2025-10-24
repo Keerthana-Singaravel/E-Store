@@ -1,4 +1,4 @@
-// src/pages/CartPage.jsx
+
 import React from 'react';
 import { useCart } from '../state/cart';
 import { Link, useNavigate } from 'react-router-dom';

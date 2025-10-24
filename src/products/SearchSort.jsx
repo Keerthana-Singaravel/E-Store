@@ -1,4 +1,4 @@
-// src/products/SearchSort.jsx
+
 import React from 'react';
 
 export default function SearchSort({ categories, query, setQuery, sortBy, setSortBy, filterCategory, setFilterCategory }) {

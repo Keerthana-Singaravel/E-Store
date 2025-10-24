@@ -17,27 +17,17 @@ export function AuthProvider({ children }) {
     return () => un();
   }, []);
 
-  // const signInWithGoogle = async () => {
-  //   try {
-  //     await signInWithPopup(auth, googleProvider);
-  //   } catch (err) {
-  //     console.error(err);
-  //     throw err;
-  //   }
-  // };
-
 
    const signInWithGoogle = async () => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
       const u = result.user;
-      // Optional: fetch user from your backend to get role
       const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:4000';
       const resp = await fetch(`${API_BASE}/users?email=${u.email}`);
       const data = await resp.json();
 
       if (data.length === 0) {
-        // New user: default role 'user'
+        
         const newUser = { email: u.email, uid: u.uid, role: "user", addresses: [] };
         await fetch(`${API_BASE}/users`, {
           method: "POST",

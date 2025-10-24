@@ -1,189 +1,4 @@
 
-// import React, { useEffect, useState } from "react";
-// import { useAuth } from "../auth/AuthContext";
-// import { updateOrderStatus } from "../services/api";
-// import ProductForm from "../components/ProductForm";
-// import "../App.css";
-
-// export default function AdminPanel() {
-//   const { user } = useAuth();
-//   const [users, setUsers] = useState([]);
-//   const [products, setProducts] = useState([]);
-//   const [orders, setOrders] = useState([]);
-//   const [newProduct, setNewProduct] = useState({
-//     title: "",
-//     categoryId: "",
-//     stock: "",
-//     price: "",
-//     image: "",
-//   });
-//   const [editProductId, setEditProductId] = useState(null);
-
-//   const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:4000";
-
-//   useEffect(() => {
-//     if (!user || user.role !== "admin") return;
-
-//     fetch(`${API_BASE}/users`).then((res) => res.json()).then(setUsers);
-//     fetch(`${API_BASE}/products`).then((res) => res.json()).then(setProducts);
-//     fetch(`${API_BASE}/orders`).then((res) => res.json()).then(setOrders);
-//   }, [user]);
-
-//   const saveProduct = async () => {
-//     const { title, categoryId, stock, price } = newProduct;
-//     if (!title || !categoryId || !stock || !price) return alert("All fields are required");
-
-//     if (editProductId) {
-//       // Edit product
-//       await fetch(`${API_BASE}/products/${editProductId}`, {
-//         method: "PUT",
-//         headers: { "Content-Type": "application/json" },
-//         body: JSON.stringify(newProduct),
-//       });
-//       setProducts(products.map((p) => (p.id === editProductId ? { ...newProduct, id: editProductId } : p)));
-//       setEditProductId(null);
-//     } else {
-//       // Add new product
-//       const res = await fetch(`${API_BASE}/products`, {
-//         method: "POST",
-//         headers: { "Content-Type": "application/json" },
-//         body: JSON.stringify({ ...newProduct, id: Date.now() }),
-//       });
-//       const saved = await res.json();
-//       setProducts([...products, saved]);
-//     }
-
-//     setNewProduct({
-//         title: p.title || "",
-//         categoryId: p.categoryId || "",
-//         stock: p.stock || "",
-//         price: p.price || "",
-//         image: p.image || "",
-//       });
-//   };
-
-//   const editProduct = (p) => {
-//     setEditProductId(p.id);
-//     setNewProduct({
-//       title: p.title || "",
-//       categoryId: p.categoryId || "",
-//       stock: p.stock || "",
-//       price: p.price || "",
-//       image: p.image || "",
-//     });
-//   };
-
-//   const deleteProduct = async (id) => {
-//     await fetch(`${API_BASE}/products/${id}`, { method: "DELETE" });
-//     setProducts(products.filter((p) => p.id !== id));
-//   };
-
-//   const changeStatus = async (id, status) => {
-//     await updateOrderStatus(id, { status });
-//     setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status } : o)));
-//   };
-
-//   return (
-//     <div className="admin-container">
-//       <h2>Admin Panel</h2>
-
-//       {/* Users Section */}
-//       <section>
-//         <h3>All Users</h3>
-//         <table className="admin-table">
-//           <thead>
-//             <tr>
-//               <th>Email</th>
-//               <th>Role</th>
-//               <th>Addresses</th>
-//             </tr>
-//           </thead>
-//           <tbody>
-//             {users.map((u) => (
-//               <tr key={u.id}>
-//                 <td>{u.email}</td>
-//                 <td>{u.role}</td>
-//                 <td>
-//                   {u.addresses?.map((a) => (
-//                     <div key={a.id}>
-//                       {a.label}: {a.address}
-//                     </div>
-//                   ))}
-//                 </td>
-//               </tr>
-//             ))}
-//           </tbody>
-//         </table>
-//       </section>
-
-//       {/* Products Section */}
-//       <section>
-//         <h3>Products</h3>
-//         <ProductForm
-//           newProduct={newProduct}
-//           setNewProduct={setNewProduct}
-//           saveProduct={saveProduct}
-//           editProductId={editProductId}
-//         />
-//         <table className="admin-table">
-//           <thead>
-//             <tr>
-//               <th>Name</th>
-//               <th>Category</th>
-//               <th>Stock</th>
-//               <th>Price</th>
-//               <th>Image</th>
-//               <th>Action</th>
-//             </tr>
-//           </thead>
-//           <tbody>
-//             {products.map((p) => (
-//               <tr key={p.id}>
-//                 <td>{p.title}</td>
-//                 <td>{p.categoryId}</td>
-//                 <td>{p.stock}</td>
-//                 <td>{p.price}</td>
-//                 <td>{p.image && <img src={p.image} alt={p.product} style={{ width: 50 }} />}</td>
-//                 <td>
-//                   <button onClick={() => editProduct(p)} className="btn">Edit</button>
-//                   <button onClick={() => deleteProduct(p.id)} className="btn danger">Delete</button>
-//                 </td>
-//               </tr>
-//             ))}
-//           </tbody>
-//         </table>
-//       </section>
-
-//       {/* Orders Section */}
-//       <section>
-//         <h3>Orders</h3>
-//         {orders.map(o => (
-//             <div key={o.id} className="order">
-//               <div>#{o.id} - {o.userEmail || o.email} - {o.createdAt}</div>
-//               <div>Current: {typeof o.status === "string" ? o.status : o.status?.status || "Pending"}</div>
-//               <div className="status-controls">
-//                 <button onClick={() => changeStatus(o.id, 'On Process')} className="btn">On Process</button>
-//                 <button onClick={() => changeStatus(o.id, 'Shipped')} className="btn">Shipped</button>
-//                 <button onClick={() => changeStatus(o.id, 'Delivered')} className="btn">Delivered</button>
-//               </div>
-//               <div>
-//                 Products:
-//                 {o.items?.map(item => (
-//                   <div key={item.id}>{item.product} ({item.quantity})</div>
-//                 ))}
-//               </div>
-//             </div>
-//           ))}
-
-//       </section>
-//     </div>
-//   );
-// }
-
-
-
-
-
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import { updateOrderStatus } from "../services/api";
@@ -205,7 +20,7 @@ export default function AdminPanel() {
 
   const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:4000";
 
-  // Fetch users, products, and orders
+  
   useEffect(() => {
     if (!user || user.role !== "admin") return;
 
@@ -214,14 +29,14 @@ export default function AdminPanel() {
     fetch(`${API_BASE}/orders`).then((res) => res.json()).then(setOrders);
   }, [user]);
 
-  // Save or update product
+  
   const saveProduct = async () => {
     const { title, categoryId, stock, price, image } = newProduct;
     if (!title || !categoryId || !stock || !price)
       return alert("All fields are required");
 
     if (editProductId) {
-      // Update product
+     
       await fetch(`${API_BASE}/products/${editProductId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -234,7 +49,7 @@ export default function AdminPanel() {
       );
       setEditProductId(null);
     } else {
-      // Add new product
+      
       const res = await fetch(`${API_BASE}/products`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -244,7 +59,7 @@ export default function AdminPanel() {
       setProducts([...products, saved]);
     }
 
-    // Reset form
+    
     setNewProduct({
       title: "",
       categoryId: "",
@@ -254,7 +69,7 @@ export default function AdminPanel() {
     });
   };
 
-  // Edit existing product
+  
   const editProduct = (p) => {
     setEditProductId(p.id);
     setNewProduct({
@@ -266,13 +81,13 @@ export default function AdminPanel() {
     });
   };
 
-  // Delete product
+ 
   const deleteProduct = async (id) => {
     await fetch(`${API_BASE}/products/${id}`, { method: "DELETE" });
     setProducts(products.filter((p) => p.id !== id));
   };
 
-  // Change order status
+  
   const changeStatus = async (id, status) => {
   const updated = await updateOrderStatus(id, status);
   setOrders((prev) =>
@@ -288,7 +103,7 @@ export default function AdminPanel() {
     <div className="admin-container">
       <h2>Admin Panel</h2>
 
-      {/* Users Section */}
+      
       <section>
         <h3>All Users</h3>
         <table className="admin-table">
@@ -317,7 +132,7 @@ export default function AdminPanel() {
         </table>
       </section>
 
-      {/* Products Section */}
+      
       <section>
         <h3>Products</h3>
         <div className="product-form">
@@ -403,7 +218,7 @@ export default function AdminPanel() {
         </table>
       </section>
 
-      {/* Orders Section */}
+      
       <section>
         <h3>Orders</h3>
         {orders.map((o) => (
