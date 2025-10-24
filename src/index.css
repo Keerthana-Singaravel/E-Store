@@ -1,0 +1,146 @@
+/* :root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+} */
+
+body{font-family: Arial, Helvetica, sans-serif; margin:0; padding:0; background:#f7fafc;}
+.container{max-width:1024px;margin:0 auto;padding:16px;}
+
+/* src/index.css - plain CSS for e-store */
+
+/* Reset & basic */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; background: #f5f7fb; color: #222; }
+
+/* Container */
+.container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+/* Navbar */
+.navbar { background: #fff; border-bottom: 1px solid #e6e9ee; }
+.navbar .inner { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; max-width:1100px; margin:0 auto; }
+.navbar .brand { font-weight:700; font-size:20px; color:#111; text-decoration:none; }
+.nav-links { display:flex; gap:12px; align-items:center; }
+.nav-links a, .nav-links button { text-decoration:none; color:#111; border:none; background:none; cursor:pointer; font-size:14px; padding:6px 10px; border-radius:6px; }
+.nav-links button.primary { background:#2563eb; color:#fff; border-radius:6px; padding:7px 12px; }
+.nav-links button.danger { background:#ef4444; color:#fff; }
+
+/* Utilities */
+.grid { display:grid; gap:16px; }
+.grid.cols-1 { grid-template-columns: 1fr; }
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+.flex { display:flex; }
+.flex.center { align-items:center; justify-content:center; }
+.space-between { justify-content:space-between; align-items:center; }
+
+.card { background:#fff; border:1px solid #e6e9ee; border-radius:8px; padding:12px; box-shadow: 0 1px 4px rgba(20,20,30,0.03); }
+
+.btn { cursor:pointer; border: none; padding:8px 12px; border-radius:6px; font-weight:600; }
+.btn.primary { background:#10b981; color:#fff; }
+.btn.secondary { background:#f59e0b; color:#fff; }
+.btn.disabled { background:#e5e7eb; color:#9ca3af; cursor:not-allowed; }
+
+/* Product card specifics */
+.product-card { display:flex; flex-direction:column; gap:8px; }
+.product-card img { width:100%; height:180px; object-fit:cover; border-radius:6px; }
+.product-title { font-weight:700; margin:0; }
+.product-price { color:#111; font-weight:600; }
+.product-stock { font-size:13px; color:#666; }
+
+/* Search & Filter */
+.search-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+.search-row input[type="text"], .search-row select { padding:8px 10px; border-radius:6px; border:1px solid #d1d5db; }
+
+/* Cart & Checkout */
+.list-item { display:flex; justify-content:space-between; align-items:center; padding:10px; border-bottom:1px solid #f1f3f5; }
+.total { font-weight:700; margin-top:12px; }
+
+/* Dashboard */
+.address-list { list-style:none; padding:0; margin:0; }
+.address-list li { padding:8px 0; border-bottom:1px dashed #eee; }
+
+/* Orders */
+.order { padding:12px; border:1px solid #e6e9ee; border-radius:8px; margin-bottom:12px; }
+
+/* Admin buttons */
+.status-controls { display:flex; gap:8px; margin-top:8px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+  .navbar .inner { padding: 10px; }
+}
+
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* basic fallback styling in case you didn't configure Tailwind */
+body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
